@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact Form with Validation</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 flex items-center justify-center min-h-screen">
+
+  <!-- Contact Form -->
+  <div class="bg-white shadow-lg rounded-lg p-8 w-full max-w-md">
+    <h2 class="text-2xl font-bold mb-6 text-center">Contact Us</h2>
+    <form id="contactForm" class="space-y-4">
+
+      <!-- Name -->
+      <div>
+        <label for="name" class="block text-sm font-medium text-gray-700">Name</label>
+        <input type="text" id="name" name="name" 
+               class="mt-1 w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-none transition"
+               placeholder="Enter your name">
+        <p class="mt-1 text-red-500 text-sm hidden" id="nameError">Name is required.</p>
+      </div>
+
+      <!-- Email -->
+      <div>
+        <label for="email" class="block text-sm font-medium text-gray-700">Email</label>
+        <input type="email" id="email" name="email" 
+               class="mt-1 w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-none transition"
+               placeholder="Enter your email">
+        <p class="mt-1 text-red-500 text-sm hidden" id="emailError">Valid email is required.</p>
+      </div>
+
+      <!-- Message -->
+      <div>
+        <label for="message" class="block text-sm font-medium text-gray-700">Message</label>
+        <textarea id="message" name="message" rows="4"
+                  class="mt-1 w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-none transition"
+                  placeholder="Enter your message"></textarea>
+        <p class="mt-1 text-red-500 text-sm hidden" id="messageError">Message cannot be empty.</p>
+      </div>
+
+      <!-- Submit -->
+      <button type="submit" 
+              class="w-full bg-blue-600 text-white py-2 rounded-lg hover:bg-blue-700 active:scale-95 transition">
+        Submit
+      </button>
+    </form>
+  </div>
+
+  <!-- Script -->
+  <script>
+    const form = document.getElementById("contactForm");
+    const nameField = document.getElementById("name");
+    const emailField = document.getElementById("email");
+    const messageField = document.getElementById("message");
+
+    const nameError = document.getElementById("nameError");
+    const emailError = document.getElementById("emailError");
+    const messageError = document.getElementById("messageError");
+
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      let valid = true;
+
+      // Name validation
+      if (nameField.value.trim() === "") {
+        nameError.classList.remove("hidden");
+        valid = false;
+      } else {
+        nameError.classList.add("hidden");
+      }
+
+      // Email validation
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      if (!emailRegex.test(emailField.value.trim())) {
+        emailError.classList.remove("hidden");
+        valid = false;
+      } else {
+        emailError.classList.add("hidden");
+      }
+
+      // Message validation
+      if (messageField.value.trim() === "") {
+        messageError.classList.remove("hidden");
+        valid = false;
+      } else {
+        messageError.classList.add("hidden");
+      }
+
+      // Success
+      if (valid) {
+        alert("Form submitted successfully!");
+        form.reset();
+      }
+    });
+  </script>
+</body>
+</html>
